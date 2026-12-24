@@ -45,6 +45,7 @@
     finishAt: 0,
     lowPower: false,
     time: 0,
+    renderCostAvg: 0,
   };
 
   /* ---------------------------------------------------------------------- */
@@ -665,6 +666,7 @@
   }
 
   function render(dt, time) {
+    const renderStart = performance.now();
     const ctx = E.ctx;
     ctx.setTransform(E.dpr, 0, 0, E.dpr, 0, 0);
     // Smooth phosphor-style afterglow: erase a little of the previous frame.
@@ -799,6 +801,7 @@
     }
 
     ctx.restore();
+    E.renderCostAvg = E.renderCostAvg * 0.95 + (performance.now() - renderStart) * 0.05;
   }
 
   /* ---------------------------------------------------------------------- */
@@ -1129,6 +1132,7 @@
         shows: SHOWS.length,
         width: E.W,
         height: E.H,
+        renderCostAvg: E.renderCostAvg,
       };
     },
   };

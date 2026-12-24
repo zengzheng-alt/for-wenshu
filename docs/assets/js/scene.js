@@ -1878,19 +1878,19 @@
     ctx.font = '500 35px "WenShu Serif", "Songti SC", serif';
     ctx.shadowColor = "rgba(255,170,205,.3)";
     ctx.shadowBlur = 20;
-    drawSpaced(ctx, "愿今晚的每一束光，都奔你而来", W / 2, 1346, 3);
+    drawSpaced(ctx, "愿今晚的每一束光，都奔你而来", W / 2, 1318, 3);
     ctx.shadowColor = "transparent";
     ctx.shadowBlur = 0;
     ctx.fillStyle = "rgba(255,226,201,.58)";
     ctx.font = '500 17px "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif';
-    drawSpaced(ctx, "MERRY CHRISTMAS  ·  2026.12.25", W / 2, 1393, 5);
+    drawSpaced(ctx, "MERRY CHRISTMAS  ·  2026.12.25", W / 2, 1364, 5);
 
     // Footer panel with optional QR
     if (opts.qr && opts.qr.width) {
-      const px = 232;
-      const py = 1433;
-      const pw = 616;
-      const ph = 136;
+      const px = 210;
+      const py = 1400;
+      const pw = 660;
+      const ph = 176;
       roundRect(ctx, px, py, pw, ph, 28);
       ctx.fillStyle = "rgba(255,255,255,.07)";
       ctx.fill();
@@ -1898,19 +1898,22 @@
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.save();
-      roundRect(ctx, px + 17, py + 15, ph - 30, ph - 30, 12);
+      roundRect(ctx, px + 15, py + 13, 150, 150, 14);
       ctx.fillStyle = "#fffaf3";
       ctx.fill();
       ctx.clip();
-      ctx.drawImage(opts.qr, px + 22, py + 20, ph - 40, ph - 40);
+      ctx.drawImage(opts.qr, px + 20, py + 18, 140, 140);
       ctx.restore();
       ctx.textAlign = "left";
       ctx.fillStyle = "rgba(255,244,235,.92)";
-      ctx.font = '500 29px "WenShu Serif", "Songti SC", serif';
-      ctx.fillText("扫码拆开这份礼物", px + 154, py + 62);
+      ctx.font = '500 32px "WenShu Serif", "Songti SC", serif';
+      ctx.fillText("扫码拆开这份礼物", px + 190, py + 76);
       ctx.fillStyle = "rgba(255,237,229,.5)";
       ctx.font = '400 20px "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.fillText("把今晚的星光，分享给重要的人", px + 154, py + 98);
+      ctx.fillText("把今晚的星光，分享给重要的人", px + 190, py + 114);
+      ctx.fillStyle = "rgba(255,226,203,.35)";
+      ctx.font = '500 14px "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("FOR WENSHU  ·  2026", px + 190, py + 147);
     } else {
       ctx.fillStyle = "rgba(255,234,215,.38)";
       ctx.font = '500 16px "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif';
