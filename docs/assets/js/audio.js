@@ -1,5 +1,5 @@
 /*!
- * For Wenshu — audio.js
+ * Just for You — audio.js
  * An original, fully synthesised music-box lullaby. No audio files, no samples,
  * no third-party melodies — just a few carefully tuned Web Audio voices.
  */
